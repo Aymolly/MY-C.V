@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Ayman — Portfolio & CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== DESIGN TOKENS ===== */
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a26;
+    --border: rgba(255,255,255,0.06);
+    --accent: #c8a96e;
+    --accent2: #7b9ea8;
+    --text: #e8e4dc;
+    --text-dim: #7a7870;
+    --text-mid: #b0aa9f;
+    --glow: rgba(200,169,110,0.15);
+    --nav-h: 64px;
+    --radius: 2px;
+    --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  [data-theme="light"] {
+    --bg: #f5f2ed;
+    --surface: #ede9e2;
+    --surface2: #e3ddd5;
+    --border: rgba(0,0,0,0.08);
+    --accent: #8b6914;
+    --accent2: #3d6b78;
+    --text: #1a1713;
+    --text-dim: #8a8478;
+    --text-mid: #4a4540;
+    --glow: rgba(139,105,20,0.12);
+  }
+
+  /* ===== RESET ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  /* ===== NOISE TEXTURE ===== */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    z-index: 100;
+    transition: background var(--transition);
+  }
+  [data-theme="light"] nav { background: rgba(245,242,237,0.85); }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color var(--transition);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform var(--transition);
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .theme-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--text-mid); cursor: pointer;
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: all var(--transition);
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .hamburger {
+    display: none; background: none; border: none;
+    cursor: pointer; color: var(--text); padding: 4px;
+    flex-direction: column; gap: 5px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 1.5px;
+    background: currentColor; transition: all var(--transition);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: calc(var(--nav-h) + 60px) 80px 80px;
+    gap: 80px;
+    position: relative;
+  }
+  .hero-lines {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(25% - 0.5px),
+      var(--border) calc(25% - 0.5px),
+      var(--border) 25%
+    );
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+  }
+  .hero-summary {
+    font-size: 0.97rem;
+    color: var(--text-mid);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .hero-ctas {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+    border: none; border-radius: var(--radius);
+    padding: 12px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all var(--transition);
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #d4b880; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all var(--transition);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ===== PHOTO ===== */
+  .hero-photo-wrap {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center;
+  }
+  .photo-frame {
+    position: relative;
+    width: min(380px, 100%);
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border: 1px solid var(--accent);
+    opacity: 0.3;
+    border-radius: var(--radius);
+    transform: rotate(2deg);
+  }
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid var(--accent2);
+    opacity: 0.2;
+    border-radius: var(--radius);
+    transform: rotate(-1deg);
+  }
+  .profile-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    border-radius: var(--radius);
+    filter: grayscale(20%) contrast(1.05);
+    transition: filter var(--transition);
+  }
+  .photo-frame:hover .profile-photo { filter: grayscale(0%) contrast(1); }
+  .photo-badge {
+    position: absolute;
+    bottom: -20px; left: -20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+  }
+  .photo-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .photo-badge-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  /* Placeholder when no photo */
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--surface2);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px;
+    border-radius: var(--radius);
+    color: var(--text-dim);
+  }
+  .photo-placeholder svg { opacity: 0.3; }
+  .photo-placeholder span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ===== SCROLL INDICATOR ===== */
+  .scroll-hint {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--text-dim), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main { position: relative; z-index: 1; }
+  section {
+    padding: 100px 80px;
+    border-top: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 30px; height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  /* ===== EXPERIENCE ===== */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .timeline-item {
+    padding-left: 40px;
+    padding-bottom: 60px;
+    position: relative;
+    cursor: pointer;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -5px; top: 8px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    transition: all var(--transition);
+  }
+  .timeline-item:hover .timeline-dot {
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--glow);
+  }
+  .timeline-meta {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .timeline-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+  .timeline-role {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    transition: color var(--transition);
+  }
+  .timeline-item:hover .timeline-role { color: var(--accent); }
+  .timeline-details {
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+    max-height: 0; opacity: 0;
+  }
+  .timeline-item.open .timeline-details { max-height: 200px; opacity: 1; }
+  .timeline-details ul {
+    list-style: none; margin-top: 12px;
+  }
+  .timeline-details li {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    padding: 4px 0;
+    display: flex; gap: 10px;
+  }
+  .timeline-details li::before {
+    content: '→';
+    color: var(--accent); flex-shrink: 0;
+  }
+  .expand-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+    transition: color var(--transition);
+  }
+  .timeline-item:hover .expand-hint { color: var(--accent2); }
+
+  /* ===== SKILLS ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+  }
+  .skill-card:hover { background: var(--surface2); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon {
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .skill-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 12px;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    border-radius: 2px;
+    transition: all var(--transition);
+  }
+  .tag:hover { border-color: var(--accent2); color: var(--accent2); }
+  .skill-bars { margin-top: 16px; }
+  .skill-bar-item { margin-bottom: 12px; }
+  .skill-bar-label {
+    display: flex; justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 0.8rem; color: var(--text-mid);
+  }
+  .skill-bar-track {
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    border-radius: 1px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1s cubic-bezier(0.4,0,0.2,1);
+  }
+  .skill-bar-fill.animated { transform: scaleX(1); }
+
+  /* ===== EDUCATION ===== */
+  .education-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 48px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+    transition: border-color var(--transition);
+  }
+  .education-card:hover { border-color: rgba(200,169,110,0.3); }
+  .edu-icon {
+    width: 56px; height: 56px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .edu-institution {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ===== LANGUAGES ===== */
+  .languages-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 0;
+  }
+  .lang-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    text-align: center;
+    transition: all var(--transition);
+  }
+  .lang-card:hover { background: var(--surface2); }
+  .lang-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .lang-dots {
+    display: flex; justify-content: center; gap: 5px;
+    margin-top: 14px;
+  }
+  .lang-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    border: 1px solid var(--accent);
+    transition: background var(--transition);
+  }
+  .lang-dot.filled { background: var(--accent); }
+
+  /* ===== CONTACT ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .contact-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: all var(--transition);
+    text-decoration: none; color: inherit;
+  }
+  .contact-item:hover { background: var(--surface2); border-color: rgba(200,169,110,0.3); }
+  .contact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .contact-value {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    word-break: break-all;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative; z-index: 1;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+  .footer-accent {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    nav, .scroll-hint, .hero-lines, body::before { display: none !important; }
+    .hero { padding-top: 20px; min-height: auto; }
+    section { padding: 40px 0; break-inside: avoid; }
+    .timeline-details { max-height: none !important; opacity: 1 !important; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; padding: 120px 32px 60px; gap: 40px; }
+    .hero-photo-wrap { order: -1; }
+    .photo-frame { width: min(260px, 80%); margin: 0 auto; }
+    section { padding: 60px 32px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .languages-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; padding: 32px 24px; text-align: center; }
+    .education-card { grid-template-columns: 1fr; gap: 16px; padding: 32px; }
+  }
+  @media (max-width: 600px) {
+    .hero-name { font-size: 2.6rem; }
+    .section-title { font-size: 2rem; }
+  }
+
+  /* ===== MOBILE NAV ===== */
+  .mobile-nav {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    z-index: 99;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 32px;
+    transform: translateX(100%);
+    transition: transform var(--transition);
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--text);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .mobile-nav a:hover { color: var(--accent); }
+
+  /* ===== ANIMATE ON SCROLL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo" aria-label="Ahmad Ayman home">Ahmad Ayman</a>
+  <ul class="nav-links" role="list">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">🌙</button>
+    <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+  <a href="#experience" class="mobile-link">Experience</a>
+  <a href="#skills" class="mobile-link">Skills</a>
+  <a href="#education" class="mobile-link">Education</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero" aria-label="Profile introduction">
+  <div class="hero-lines" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" aria-label="Professional role">Multi-Disciplinary Professional</div>
+    <h1 class="hero-name">Ahmad<br><em>Ayman</em></h1>
+    <p class="hero-title">Accountant · Python Developer · HR Recruiter · Cairo, Egypt</p>
+    <p class="hero-summary">
+      A multi-skilled professional blending financial expertise with a growing passion for technology. 
+      Experienced in Odoo ERP, customer operations, and talent acquisition — with a drive to merge 
+      analytical thinking with code.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">✉ Get in Touch</a>
+      <a href="javascript:window.print()" class="btn-outline" aria-label="Print CV">⎙ Print CV</a>
+    </div>
+  </div>
+  <div class="hero-photo-wrap">
+    <div class="photo-frame">
+      <!-- Photo placeholder — replace src with actual image path -->
+      <div class="photo-placeholder" role="img" aria-label="Ahmad Ayman profile photo placeholder">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="24" r="12" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 56c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Upload Profile Photo</span>
+        <span style="font-size:0.5rem;opacity:0.5">Replace with &lt;img src="PHOTO.jpeg"&gt;</span>
+      </div>
+      <div class="photo-badge" aria-label="7 years of professional experience">
+        <div class="photo-badge-num">7+</div>
+        <div class="photo-badge-label">Years Exp.</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scroll</div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" aria-labelledby="exp-heading">
+  <div class="section-header">
+    <div>
+      <div class="section-label" aria-hidden="true">02 — Career</div>
+      <h2 class="section-title" id="exp-heading">Work<br>Experience</h2>
+    </div>
+  </div>
+  <div class="timeline" role="list">
+
+    <div class="timeline-item reveal" role="listitem" tabindex="0" aria-expanded="false" onclick="toggleItem(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleItem(this)">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">Nov 2022 – Present</span>
+        <span class="timeline-company">Alisabra for Trade and Export</span>
+      </div>
+      <div class="timeline-role">Accountant</div>
+      <div class="expand-hint">Click to expand ↓</div>
+      <div class="timeline-details" aria-hidden="true">
+        <ul>
+          <li>Manage day-to-day accounting operations and financial reporting using Odoo ERP System</li>
+          <li>Prepare financial statements and monitor budgets to support strategic decision-making</li>
+          <li>Streamline financial processes through automation and system optimisation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-1" role="listitem" tabindex="0" aria-expanded="false" onclick="toggleItem(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleItem(this)">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">Jul 2025 – Dec 2025</span>
+        <span class="timeline-company">Black Hand Solution</span>
+      </div>
+      <div class="timeline-role">Freelance HR Recruiter</div>
+      <div class="expand-hint">Click to expand ↓</div>
+      <div class="timeline-details" aria-hidden="true">
+        <ul>
+          <li>Managed end-to-end recruitment cycles from sourcing to offer</li>
+          <li>Talent sourcing across multiple channels and industries</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-2" role="listitem" tabindex="0" aria-expanded="false" onclick="toggleItem(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleItem(this)">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">May 2018 – Jan 2021</span>
+        <span class="timeline-company">Orange Egypt</span>
+      </div>
+      <div class="timeline-role">Call Center Agent → Sales</div>
+      <div class="expand-hint">Click to expand ↓</div>
+      <div class="timeline-details" aria-hidden="true">
+        <ul>
+          <li>Progressed through Floor Assistant and Hunt Assistant roles to the Sales Department</li>
+          <li>Focused on customer acquisition and revenue growth through effective communication</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-3" role="listitem" tabindex="0" aria-expanded="false" onclick="toggleItem(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleItem(this)">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">Jul 2021 – Feb 2022</span>
+        <span class="timeline-company">WE — Telecom Egypt</span>
+      </div>
+      <div class="timeline-role">Call Center Agent</div>
+      <div class="expand-hint">Click to expand ↓</div>
+      <div class="timeline-details" aria-hidden="true">
+        <ul>
+          <li>Handled customer inquiries and technical support for telecom services</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal" role="listitem" tabindex="0" aria-expanded="false" onclick="toggleItem(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleItem(this)">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">Feb 2021 – Dec 2021</span>
+        <span class="timeline-company">Banque Misr</span>
+      </div>
+      <div class="timeline-role">Call Center Agent</div>
+      <div class="expand-hint">Click to expand ↓</div>
+      <div class="timeline-details" aria-hidden="true">
+        <ul>
+          <li>Provided banking customer service and account support</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" aria-labelledby="skills-heading">
+  <div class="section-header">
+    <div>
+      <div class="section-label" aria-hidden="true">03 — Expertise</div>
+      <h2 class="section-title" id="skills-heading">Skills &amp;<br>Competencies</h2>
+    </div>
+  </div>
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <span class="skill-icon" aria-hidden="true">🐍</span>
+      <div class="skill-card-title">Programming</div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Python</span><span>Intermediate</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.6"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Scripting</span><span>Good</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.55"></div></div>
+        </div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Scripting</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-1">
+      <span class="skill-icon" aria-hidden="true">📊</span>
+      <div class="skill-card-title">Accounting & Finance</div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Odoo ERP</span><span>Proficient</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.85"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Excel</span><span>Expert</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.92"></div></div>
+        </div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Odoo</span>
+        <span class="tag">Excel</span>
+        <span class="tag">Financial Reporting</span>
+        <span class="tag">Budgeting</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-2">
+      <span class="skill-icon" aria-hidden="true">🤝</span>
+      <div class="skill-card-title">Soft Skills</div>
+      <div class="skill-tags" style="margin-top:0">
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Analytical Thinking</span>
+        <span class="tag">Leadership</span>
+        <span class="tag">Decision Making</span>
+        <span class="tag">Active Listening</span>
+        <span class="tag">Time Management</span>
+        <span class="tag">Communication</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal reveal-delay-3">
+      <span class="skill-icon" aria-hidden="true">💼</span>
+      <div class="skill-card-title">Operations</div>
+      <div class="skill-tags" style="margin-top:0">
+        <span class="tag">Talent Acquisition</span>
+        <span class="tag">Customer Operations</span>
+        <span class="tag">Data Analysis</span>
+        <span class="tag">Technical Support</span>
+        <span class="tag">Sales</span>
+        <span class="tag">HR Recruitment</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education" aria-labelledby="edu-heading">
+  <div class="section-header">
+    <div>
+      <div class="section-label" aria-hidden="true">04 — Academic</div>
+      <h2 class="section-title" id="edu-heading">Education</h2>
+    </div>
+  </div>
+  <div class="education-card reveal">
+    <div class="edu-icon" aria-hidden="true">🎓</div>
+    <div>
+      <h3 class="edu-degree">Bachelor's Degree<br>in Management Information Systems</h3>
+      <div class="edu-institution" style="margin-top:12px">Madina Academy</div>
+      <p style="margin-top:12px;font-size:0.88rem;color:var(--text-mid);">
+        MIS — bridging the gap between business processes and information technology, 
+        providing a strong foundation in systems analysis, data management, and organisational efficiency.
+      </p>
+    </div>
+  </div>
+
+  <div style="margin-top: 48px;">
+    <div class="section-label" style="margin-bottom:24px" aria-hidden="true">Languages</div>
+    <div class="languages-row" role="list">
+      <div class="lang-card reveal" role="listitem">
+        <div class="lang-name">Arabic</div>
+        <div class="lang-level">Native</div>
+        <div class="lang-dots" aria-label="Fluency: 5 out of 5">
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+        </div>
+      </div>
+      <div class="lang-card reveal reveal-delay-1" role="listitem">
+        <div class="lang-name">English</div>
+        <div class="lang-level">Very Good</div>
+        <div class="lang-dots" aria-label="Fluency: 4 out of 5">
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot"></div>
+        </div>
+      </div>
+      <div class="lang-card reveal reveal-delay-2" role="listitem">
+        <div class="lang-name">French</div>
+        <div class="lang-level">Intermediate</div>
+        <div class="lang-dots" aria-label="Fluency: 3 out of 5">
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot"></div>
+          <div class="lang-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" aria-labelledby="contact-heading">
+  <div class="section-header">
+    <div>
+      <div class="section-label" aria-hidden="true">05 — Connect</div>
+      <h2 class="section-title" id="contact-heading">Get in<br>Touch</h2>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <a href="tel:+201027446449" class="contact-item reveal" aria-label="Call Ahmad at 01027446449">
+      <div class="contact-icon" aria-hidden="true">📱</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">01027446449</div>
+      </div>
+    </a>
+    <a href="mailto:theblackshadow2016@gmail.com" class="contact-item reveal reveal-delay-1" aria-label="Email Ahmad">
+      <div class="contact-icon" aria-hidden="true">✉</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">theblackshadow2016@gmail.com</div>
+      </div>
+    </a>
+    <div class="contact-item reveal reveal-delay-2">
+      <div class="contact-icon" aria-hidden="true">📍</div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">45 Manial Street, Misr El Qadima, Cairo, Egypt</div>
+      </div>
+    </div>
+    <div class="contact-item reveal reveal-delay-3">
+      <div class="contact-icon" aria-hidden="true">🎂</div>
+      <div>
+        <div class="contact-label">Age</div>
+        <div class="contact-value">33 Years Old</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-copy">© 2026 Ahmad Ayman Abo-Elmaaty — All rights reserved</div>
+  <div class="footer-accent">Open to opportunities</div>
+</footer>
+
+<script>
+  /* ===== THEME TOGGLE ===== */
+  const themeBtn = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  let dark = true;
+
+  // Load saved preference
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') { html.dataset.theme = 'light'; dark = false; themeBtn.textContent = '☀️'; }
+
+  themeBtn.addEventListener('click', () => {
+    dark = !dark;
+    html.dataset.theme = dark ? 'dark' : 'light';
+    themeBtn.textContent = dark ? '🌙' : '☀️';
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  });
+
+  /* ===== MOBILE NAV ===== */
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  let menuOpen = false;
+
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileNav.classList.toggle('open', menuOpen);
+    hamburger.setAttribute('aria-expanded', menuOpen);
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      mobileNav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ===== TIMELINE COLLAPSE ===== */
+  function toggleItem(el) {
+    const isOpen = el.classList.contains('open');
+    el.classList.toggle('open', !isOpen);
+    el.setAttribute('aria-expanded', !isOpen);
+    const details = el.querySelector('.timeline-details');
+    if (details) details.setAttribute('aria-hidden', isOpen);
+    const hint = el.querySelector('.expand-hint');
+    if (hint) hint.textContent = isOpen ? 'Click to expand ↓' : 'Click to collapse ↑';
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  /* ===== SKILL BAR ANIMATION ===== */
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          const w = bar.dataset.width || 1;
+          bar.style.transform = `scaleX(${w})`;
+          bar.classList.add('animated');
+        });
+        barObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.skill-card').forEach(card => barObserver.observe(card));
+
+  /* ===== ACTIVE NAV HIGHLIGHT ===== */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => {
+          a.style.color = a.getAttribute('href') === '#' + e.target.id
+            ? 'var(--accent)' : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => navObserver.observe(s));
+</script>
+</body>
+</html>
